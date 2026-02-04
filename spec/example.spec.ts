@@ -1,13 +1,19 @@
 import { test, expect } from '@playwright/test';
 
-test.only('has title', async ({ page }) => {
+test('has title', async ({ page }) => {
   await page.goto('https://playwright.dev/');
 
   // Expect a title "to contain" a substring.
   await expect(page).toHaveTitle(/Playwright/);
-  await expect(page.getByRole('link', { name: 'Discord servers' })).toBeVisible();
-  //name intentionally added wrong, correct name is name: 'Discord server'
-  page.locator('a[aria-label="Discord server"]');
+
+  //homework16
+   //Verify Discord element
+  await expect(page.getByRole('link', { name: 'Discord server' })).toBeVisible();
+    await expect(page.locator('a[aria-label="Discord server"]')).toBeVisible(); // ccs locator
+  //verify GitHub element
+  await expect(page.getByRole('link', { name: 'GitHub repository' })).toBeVisible();
+  //Verify Dark Theme toggle
+   await expect(page.getByRole('button', { name: 'Switch between dark and light' })).toBeVisible()
 });
 
 test('get started link', async ({ page }) => {
@@ -19,3 +25,5 @@ test('get started link', async ({ page }) => {
   // Expects page to have a heading with the name of Installation.
   await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
 });
+
+
